@@ -1,0 +1,10 @@
+
+
+.my-bg-gradient {
+  
+  color: #2d3037;
+  
+  background: #c09f7f;
+  background: linear-gradient(to bottom right, #c09f7f, #ba9677, #86614B);
+  
+}

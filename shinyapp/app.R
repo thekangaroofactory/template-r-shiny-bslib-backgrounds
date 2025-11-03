@@ -19,8 +19,10 @@ app_theme <- bs_theme(
 ui <- page_navbar(
   
   # -- parameters
-  title = "R Shiny Tutorial",
+  title = "R Shiny Template",
   theme = app_theme,
+  fillable = FALSE,
+  footer = p(style = "font-size:9pt;margin-top:30px", "© 2025 thekangaroofactory / Philippe Peret"),
   
   # -- css
   header = tags$head(
@@ -32,21 +34,44 @@ ui <- page_navbar(
     
     h1("How to customize", span(class = "text-primary", "{bslib}"), "backgrounds"),
     
+    p("The bslib package is great to create awesome applications & dashboards without spending too much time on the HTML side.", br(),
+      "To make them look even better, you will often want to add background colors or gradients to the components (cards & boxes)."),
+    
+    layout_columns(
+      col_widths = c(3,3),
+      card(
+        class = "my-bg-gradient",
+        card_header("Card"),
+        p("This is the card body.")),
+      value_box(
+        class = "my-bg-gradient",
+        title = ("Value box"),
+        value = Sys.Date())),
+    
+    
     h2("Reminder"),
     p("Bslib has great documentation pages about global theming as well as bootstrap options.", br(),
       "I encourage you to have a look at them."),
     p("Link to {bslib} documentation:", br(),
-      tags$a(href = "https://rstudio.github.io/bslib/articles/theming/index.html", "theming"))),
+      tags$a(href = "https://rstudio.github.io/bslib/articles/theming/index.html", "theming")),
+    
+    h2("Summary"),
+    p("This template goes through two options:"),
+    tags$ul(
+      tags$li("the bootstrap way"),
+      tags$li("the css / do-it-yourself way"))
+    
+    ),
   
   # -- first panel
   nav_panel(
     title = "Bootstrap",
     
     # -- intro
-    h2("The bootstrap way"),
+    h2("The", span(class = "text-primary", "bootstrap"), "way"),
     p("Bootstrap provides utility classes that can be used to customize any HTML component.", br(),
-      "Background classes are named 'bg-*' (ex: bg-primary, bg-warning, bg-light)"),
-    p("An advantage of using bootstrap utility classes is that the font colors will automatically adapt to the background ones."),
+      "Background classes are named", span(class = "text-primary", "bg-*"), "(ex:", span(class = "fst-italic", "bg-primary, bg-warning, bg-light)")),
+    p("An advantage of using bootstrap utility classes is that the", span(class = "text-primary", "font"), "colors will automatically adapt to the background ones."),
     
     # -- examples
     h2("Examples"),
@@ -55,33 +80,31 @@ ui <- page_navbar(
       
       # -- custom header
       card(
-        fill = F,
         card_header(class = "bg-primary", "Custom header background"),
-        card_body("Bootstrap utility class 'bg-primary' is applied on the card header only.", br(),
-                  p("Classes like 'bg-success', 'bg-warning' and 'bg-danger' are great to highlight the status 
+        card_body(p("Bootstrap utility class", span(class = "text-primary", "bg-primary"), "is applied on the card header only."),
+                  p("Classes like", span(class = "text-primary", "bg-success, bg-warning"), "and", span(class = "text-primary", "bg-danger"), "are great to highlight the status 
                   of the information inside the card."),
                   p("In the same way, the utility class could be applied at the card body level only."))),
       
       # -- custom card
       card(
-        fill = F,
         class = "bg-secondary",
         card_header("Custom card background"),
-        card_body("Bootstrap utility class 'bg-secondary' is applied at the card level.",
-                  p("It's a good and easy way to highlight the content of a card compared to the page background."))),
+        card_body(p("Bootstrap utility class", span(class = "text-primary", "bg-secondary"), "is set at the card level."),
+                  p("It's a good and easy way to highlight the content of a card compared to the page background."),
+                  p("See how the font color has changed."))),
       
       # -- custom value box
       value_box(
-        fill = F,
         theme = "bg-purple",
         title = "Custom value box background",
         showcase = icon("calendar"),
         value = Sys.Date(),
-        "'bg-purple' is set as backgound")),
+        p(span(class = "text-primary", "bg-purple"), "is set as backgound"))),
     
     # -- gradients
     h2("Gradient backgrounds"),
-    p("Bootstrap also has gradient utility classes (ex: 'bg-gradient-warning') that are turned OFF by default!", br(),
+    p("Bootstrap also has gradient utility classes (ex:", span(class = "text-primary", "bg-gradient-warning"),") that are turned OFF by default!", br(),
       "See the links below to read the documentation."),
     
     # -- links
@@ -103,7 +126,7 @@ ui <- page_navbar(
     title = "CSS",
     
     # -- intro
-    h2("The DIY way"),
+    h2("The", span(class = "text-primary", "DIY"), "way"),
     p("Bootstrap is great whenever you want to quickly customize theme with default colors.", br(),
       "But in some cases, you want to go beyond defaults and give a bit more depth to your app look & feel."),
     
@@ -125,17 +148,17 @@ ui <- page_navbar(
       card(
         class = "my-bg-gradient",
         card_header("Custom card background"),
-        "The custom CSS class 'my-bg-gradient' is applied at the card level."),
+        p("The custom CSS class", span(class = "fst-italic, fw-bold", "my-bg-gradient"), "is applied at the card level.")),
       
       # -- custom value box
       value_box(
-        fill = F,
         class = "my-bg-gradient",
         theme = value_box_theme(fg = "#2d3037"),
         title = "Custom value box background",
-        showcase = icon("calendar"),
+        showcase = icon(style = "color: #000;", "calendar"),
         value = Sys.Date(),
-        "'my-bg-gradient' is set as class for the box")),
+        p(span(class = "fst-italic, fw-bold", "my-bg-gradient"), "is set as class for the box"))),
+      
     p("Note that this is somewhat contrary to the spirit of Bootstrap.", br(),
       "Which explains that font colors won't automacally adapt to the background. 
       So you may need to set the font color in your custom css class too.", br(),
